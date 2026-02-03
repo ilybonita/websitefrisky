@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oasis | The Definitely Maybe Modern Tribute</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --bg-light: #ffffff;
+            --accent-gray: #f4f4f4;
+            --text-muted: #6c757d;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--bg-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            z-index: 1050;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            letter-spacing: -1px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--bg-dark) !important;
+            margin: 0 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--bg-dark);
+        }
+
+        /* About Section */
+        .about-img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .about-img {
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .about-img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* Member Section */
+        .member-card {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            aspect-ratio: 4/5;
+        }
+
+        .member-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .member-card:hover .member-img {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .member-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .member-card:hover .member-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Discography / Songs Card */
+        .song-card {
+            border: none;
+            background: var(--accent-gray);
+            padding: 2rem;
+            height: 100%;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .song-card:hover {
+            background: var(--bg-dark);
+            color: white;
+            transform: translateY(-10px);
+        }
+
+        .song-card i {
+            margin-bottom: 1.5rem;
+        }
+
+        .song-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-logo {
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: -1px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">OASIS</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#personil">Personil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lagu">Lagu</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <p>Mad For It</p>
+            <h1>Oasis</h1>
+            <div class="mt-4">
+                <a href="#lagu" class="btn btn-outline-light px-4 py-2 rounded-0 text-uppercase fw-bold">Jelajahi Karya</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Oasis -->
+    <section id="tentang">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-5 mb-md-0">
+                    <div class="about-img-container shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?auto=format&fit=crop&q=80&w=1000" alt="Band Oasis di Panggung" class="img-fluid about-img">
+                    </div>
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <h2 class="section-title">Sang Legenda Britpop</h2>
+                    <p class="lead">Kisah tentang dua bersaudara dari Manchester yang mengubah sejarah musik.</p>
+                    <p class="text-muted">Dibentuk pada tahun 1991, Oasis bukan sekadar band; mereka adalah suara dari sebuah generasi. Dengan memadukan pengaruh The Beatles dan energi Rock n' Roll murni, mereka menciptakan album-album yang mendefinisikan era 90-an.</p>
+                    <div class="d-flex gap-4 mt-4">
+                        <div class="text-center">
+                            <h4 class="fw-bold m-0">22</h4>
+                            <small class="text-uppercase text-muted">Single Top 10</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div class="text-center">
+                            <h4 class="fw-bold m-0">8</h4>
+                            <small class="text-uppercase text-muted">Album No. 1</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div class="text-center">
+                            <h4 class="fw-bold m-0">18</h4>
+                            <small class="text-uppercase text-muted">Penghargaan NME</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personil Section -->
+    <section id="personil" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">The Gallagher Brothers</h2>
+                <p class="text-muted">Dua pilar utama di balik kesuksesan Oasis.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Liam Gallagher -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="member-card shadow">
+                        <img src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?auto=format&fit=crop&q=80&w=800" alt="Liam Gallagher" class="member-img">
+                        <div class="member-info">
+                            <h4 class="fw-bold text-uppercase">Liam Gallagher</h4>
+                            <p class="small m-0">Vokal Utama & Tamborin</p>
+                            <p class="mt-2 small opacity-75">Dikenal dengan gaya bernyanyi yang unik dan kharismatik di atas panggung.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Noel Gallagher -->
+                <div class="col-md-5 col-lg-4">
+                    <div class="member-card shadow">
+                        <img src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&q=80&w=800" alt="Noel Gallagher" class="member-img">
+                        <div class="member-info">
+                            <h4 class="fw-bold text-uppercase">Noel Gallagher</h4>
+                            <p class="small m-0">Gitar Utama & Penulis Lagu</p>
+                            <p class="mt-2 small opacity-75">Otak kreatif di balik hampir semua hits legendaris Oasis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lagu Section -->
+    <section id="lagu">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Lagu Ikonik</h2>
+                <p class="text-muted">Mahakarya yang menyatukan jutaan suara.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Stand By Me -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="song-card">
+                        <div>
+                            <i data-lucide="music" class="text-dark"></i>
+                            <h3 class="song-title">Stand By Me</h3>
+                            <p class="small opacity-75">Be Here Now (1997)</p>
+                        </div>
+                        <p class="mt-3">Sebuah lagu tentang kesetiaan, solidaritas, dan kebutuhan akan dukungan emosional di masa sulit.</p>
+                    </div>
+                </div>
+
+                <!-- Don't Look Back In Anger -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="song-card">
+                        <div>
+                            <i data-lucide="heart" class="text-dark"></i>
+                            <h3 class="song-title">Don't Look Back In Anger</h3>
+                            <p class="small opacity-75">(What's the Story) Morning Glory? (1995)</p>
+                        </div>
+                        <p class="mt-3"> Sebuah lagu tentang melepaskan masa lalu, memaafkan, dan tidak terjebak dalam penyesalan atau amarah.</p>
+                    </div>
+                </div>
+
+                <!-- Wonderwall -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="song-card">
+                        <div>
+                            <i data-lucide="star" class="text-dark"></i>
+                            <h3 class="song-title">Wonderwall</h3>
+                            <p class="small opacity-75">(What's the Story) Morning Glory? (1995)</p>
+                        </div>
+                        <p class="mt-3">Sebuah lagu tentang seseorang yang menemukan sosok penyelamat emosional nya.</p>
+                    </div>
+                </div>
+
+                <!-- Whatever -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="song-card">
+                        <div>
+                            <i data-lucide="wind" class="text-dark"></i>
+                            <h3 class="song-title">Whatever</h3>
+                            <p class="small opacity-75">Single (1994)</p>
+                        </div>
+                        <p class="mt-3">Sebuah lagu tentang kebebasan individu, optimisme, dan sikap cuek atau masa bodoh terhadap pandangan orang lain.</p>
+                    </div>
+                </div>
+                        <p class="mt-3">Refleksi tentang kehidupan dan perjuangan secara bertahap.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-logo mb-4">OASIS</div>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="#" class="text-white"><i data-lucide="instagram"></i></a>
+                <a href="#" class="text-white"><i data-lucide="twitter"></i></a>
+                <a href="#" class="text-white"><i data-lucide="facebook"></i></a>
+                <a href="#" class="text-white"><i data-lucide="youtube"></i></a>
+            </div>
+            <hr class="bg-secondary">
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Scroll Effect for Navbar
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.padding = '0.8rem 0';
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.padding = '1.5rem 0';
+                nav.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
